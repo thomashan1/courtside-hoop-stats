@@ -38,11 +38,15 @@ struct GameSummaryView: View {
                         notesSection
                         detailsSection
                     }
+                    // A list leaves no margin on the edge it shares with the
+                    // other, so without these the two columns' cards touched.
+                    .contentMargins(.trailing, ColumnGap.half, for: .scrollContent)
                     .frame(maxWidth: 420)
                     List {
                         statsSection
                         eventLogSection
                     }
+                    .contentMargins(.leading, ColumnGap.half, for: .scrollContent)
                 }
             } else {
                 List {
