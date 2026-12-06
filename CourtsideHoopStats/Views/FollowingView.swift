@@ -605,7 +605,10 @@ private struct FollowedGameView: View {
                         headerSections(game)
                         statsSections(game)
                     }
-                    .frame(maxWidth: 480)
+                    // The box score gets the larger share: an even split left
+                    // its six columns squeezed together and names cut short,
+                    // while the Score Log beside it had room to spare.
+                    .frame(width: min(580, width * 0.56))
                     List { logSection(game) }
                 }
             } else {

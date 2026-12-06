@@ -295,6 +295,12 @@ struct PlayerStatsTable: View {
                             JerseyBadge(number: stat.player.number, size: 26)
                             Text(stat.player.firstName).lineLimit(1)
                         }
+                        // Where there's room (the iPad), the name keeps its
+                        // full width and the stat columns share what's left;
+                        // flexible stat cells used to cut it to "Nichol…". A
+                        // narrow phone still truncates rather than push FT
+                        // off the edge.
+                        .fixedSize(horizontal: StatsColumns.isRoomy(width), vertical: false)
                         .frame(minWidth: 100, alignment: .leading)
                         cell("\(stat.points)", isNothing: stat.points == 0, bold: true)
                         cell("\(stat.twoPointers)", isNothing: stat.twoPointers == 0)
@@ -319,6 +325,7 @@ struct PlayerStatsTable: View {
                             JerseyBadge(number: player.number, size: 26)
                             Text(player.firstName).lineLimit(1)
                         }
+                        .fixedSize(horizontal: StatsColumns.isRoomy(width), vertical: false)
                         .frame(minWidth: 100, alignment: .leading)
                         Text("DNP")
                             .gridCellColumns(statColumnCount)
@@ -347,7 +354,12 @@ struct PlayerStatsTable: View {
 /// gaps instead. Wider phones, the iPad and the store screenshots keep 12.
 enum StatsColumns {
     static func spacing(in width: CGFloat) -> CGFloat {
-        width > 0 && width < 380 ? 6 : 12
+        isRoomy(width) ? 12 : 6
+    }
+
+    /// Wide enough for names never to be cut short.
+    static func isRoomy(_ width: CGFloat) -> Bool {
+        !(width > 0 && width < 380)
     }
 }
 
