@@ -170,6 +170,18 @@ final class IPadScreenshotUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Score Log"].waitForExistence(timeout: 10))
         shot("16-following-game")
 
+        // Season Averages replaces the game beside the list, so the game's
+        // row mustn't stay highlighted as if it were still open.
+        let harborRow = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "vs Harbor Sharks,")).firstMatch
+        XCTAssertTrue(harborRow.isSelected, "the open game isn't highlighted")
+        app.buttons["Season Averages"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["PPG"].waitForExistence(timeout: 10))
+        XCTAssertFalse(harborRow.isSelected, "the game stayed highlighted beside Season Averages")
+        shot("16b-following-season")
+        openRow(app, "vs Harbor Sharks")
+        XCTAssertTrue(app.staticTexts["Score Log"].waitForExistence(timeout: 10),
+                      "picking a game didn't close Season Averages")
+
         // A game that hasn't started: one column, so its card sits in the
         // readable-width margins.
         openRow(app, "vs Pine Ridge Panthers")

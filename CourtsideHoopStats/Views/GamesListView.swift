@@ -204,7 +204,7 @@ struct GamesListView: View {
     /// with no league typed.
     private func tournamentHeader(_ group: TournamentGroup) -> some View {
         HStack {
-            Text(group.title)
+            TournamentTitle(title: group.title, isNamed: group.name != nil)
             Spacer()
             Menu {
                 Button(group.name == nil ? "Name Tournament…" : "Rename Tournament…",
@@ -595,4 +595,33 @@ struct GameRowView: View {
 #Preview {
     GamesListView()
         .environmentObject(AppStore())
+}
+
+/// A tournament's heading over its final scores. Bigger and darker than the
+/// grey "Playing Now" / "Coming Up" labels: a season is several tournaments,
+/// and in the same small caps they read as just more of those labels.
+struct TournamentTitle: View {
+    let title: String
+    /// Other Games — no league typed — isn't a tournament, so no trophy.
+    var isNamed = true
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if isNamed {
+                Image(systemName: "trophy.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.teamAccent)
+                    .accessibilityHidden(true)
+            }
+            Text(title)
+                .font(.title3.bold())
+                // A concrete colour: the sidebar re-styles `.primary` in a
+                // header back to its grey.
+                .foregroundStyle(Color(uiColor: .label))
+                .lineLimit(2)
+        }
+        .textCase(nil)
+        .padding(.top, 8)
+        .accessibilityAddTraits(.isHeader)
+    }
 }

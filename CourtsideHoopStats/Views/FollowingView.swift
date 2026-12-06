@@ -39,6 +39,10 @@ struct FollowingView: View {
     /// iPad (#232): the game open beside the list. Held here rather than by
     /// a link, so switching teams can close it.
     @State private var openGameID: UUID?
+    /// iPad: Season Averages in the detail pane, in place of a game. Its own
+    /// state rather than a link pushed from the sidebar, so the list stops
+    /// highlighting a game that's no longer the one beside it.
+    @State private var showingSeason = false
 
     var body: some View {
         if sizeClass == .regular, selected != nil {
@@ -48,7 +52,9 @@ struct FollowingView: View {
                     .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 440)
             } detail: {
                 NavigationStack {
-                    if let followed = selected, let openGameID {
+                    if let followed = selected, showingSeason {
+                        seasonStats(for: followed)
+                    } else if let followed = selected, let openGameID {
                         FollowedGameView(followedID: followed.id, gameID: openGameID)
                     } else {
                         ContentUnavailableView {
@@ -59,15 +65,24 @@ struct FollowingView: View {
                     }
                 }
                 .id(openGameID)
+                .id(showingSeason)
             }
             .navigationSplitViewStyle(.balanced)
             // Switching teams left the other team's game beside the new
             // team's list. (Not `.id(team)` on the split view: rebuilding it
             // slid its bars up under the tab bar.)
             .onChange(of: selected?.id) { _, _ in openGameID = nil }
+            .onChange(of: openGameID) { _, id in if id != nil { showingSeason = false } }
         } else {
             NavigationStack { content }
         }
+    }
+
+    private func seasonStats(for followed: FollowedTeam) -> some View {
+        SeasonStatsView(teamName: followed.team.name,
+                        roster: followed.team.players,
+                        games: followed.games,
+                        kit: followed.team.kitColor)
     }
 
     private var content: some View {
@@ -99,16 +114,24 @@ struct FollowingView: View {
             // anything (#211).
             if let followed = selected {
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        SeasonStatsView(teamName: followed.team.name,
-                                        roster: followed.team.players,
-                                        games: followed.games,
-                                        kit: followed.team.kitColor)
-                    } label: {
-                        Image(systemName: "chart.bar.xaxis")
-                            .minimumTapTarget()
+                    if sizeClass == .regular {
+                        Button {
+                            openGameID = nil
+                            showingSeason = true
+                        } label: {
+                            Image(systemName: "chart.bar.xaxis")
+                                .minimumTapTarget()
+                        }
+                        .accessibilityLabel("Season Averages")
+                    } else {
+                        NavigationLink {
+                            seasonStats(for: followed)
+                        } label: {
+                            Image(systemName: "chart.bar.xaxis")
+                                .minimumTapTarget()
+                        }
+                        .accessibilityLabel("Season Averages")
                     }
-                    .accessibilityLabel("Season Averages")
                 }
             }
             // Only a real choice when there's more than one team to pick.
@@ -298,7 +321,7 @@ struct FollowingView: View {
             }
             // Same section titles as the Games tab.
             ForEach(gameGroups(for: followed), id: \.title) { group in
-                Section(group.title) {
+                Section {
                     ForEach(group.games) { game in
                         if sizeClass == .regular {
                             NavigationLink(value: game.id) {
@@ -314,6 +337,12 @@ struct FollowingView: View {
                                 GameRowView(game: game, ourName: followed.team.name)
                             }
                         }
+                    }
+                } header: {
+                    if let tournament = group.tournament {
+                        TournamentTitle(title: group.title, isNamed: tournament)
+                    } else {
+                        Text(group.title)
                     }
                 }
             }
@@ -353,7 +382,7 @@ struct FollowingView: View {
         // owner's Games tab.
         let tournaments = Tournaments.groups(finished)
         let final = Tournaments.named(tournaments)
-            ? tournaments.map { GameGroup(title: $0.title, games: $0.games) }
+            ? tournaments.map { GameGroup(title: $0.title, games: $0.games, tournament: $0.name != nil) }
             : [GameGroup(title: "Final Scores", games: finished)]
         return ([
             GameGroup(title: "Playing Now", games: live),
@@ -382,6 +411,9 @@ struct FollowingView: View {
 private struct GameGroup {
     let title: String
     let games: [Game]
+    /// Set for a tournament's final scores: whether it has a name (Other
+    /// Games doesn't). Nil for Playing Now, Coming Up and Final Scores.
+    var tournament: Bool? = nil
 }
 
 // MARK: - Read-only game detail
