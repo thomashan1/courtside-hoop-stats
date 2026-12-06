@@ -54,6 +54,11 @@ stats tables that fit narrow iPhones (#252), a used "My Test Team" renamed
 phrase — with the Siri tip on the Games list and Settings ▸ Siri &
 Shortcuts (#258), tested by Siri Evaluations (#256).
 
+**v1.17 is in review** (build 262, submitted 2026-12-05 by API): the **Live
+Activity** (#260) on iPhone and iPad, bolder tournament headings, and iPad
+fixes — a wider follower box score with full names, a gap between a game's
+two columns, and Season Averages no longer leaving a game highlighted.
+
 **v1.11 was approved 2026-10-05** after eight days in the queue and 15 minutes
 in review: overtime on a game that already finished level (#201), the fix for
 v1.10's finished games claiming OT, and the follower's game date (#203).
@@ -335,8 +340,9 @@ before. See `docs/REQUIREMENTS.md` §3.13.
 The backlog lives in **GitHub Issues** — see `gh issue list` — grouped by
 milestone.
 
-**v1.17 is open** (milestone v1.17): the **Live Activity** (#260) is merged
-and on TestFlight, on iPhone and iPad.
+**v1.18 is open**: `MARKETING_VERSION` is 1.18 (bumped while v1.17 is in
+review). Known: `FollowingScreenshotTests` and `testFollowerSeesTheLeague`
+fail on the iPhone 17e simulator, on main too.
 
 **Paused:** #175 (shooting percentages) needs 2P/3P *attempts*,
 i.e. tracking misses — and the field evidence from v1.7 is that even rebounds

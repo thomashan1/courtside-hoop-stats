@@ -20,6 +20,7 @@ surnames; resubmitted at 6:44 PM with everything through #228.
 
 | Version | Build | Commit | Submitted | Approved | Total | Queued | In review |
 |---|---|---|---|---|---|---|---|
+| v1.17 | 262 | — | Sat 2026-12-05, 7:46 PM | in review | | | |
 | v1.16 | 254 | `618ced9` | Wed 2026-11-04, 11:01 AM | Wed 2026-11-04, 4:23 PM | 5h 22m | 5h 21m | **1m** |
 | v1.15 | 246 | `ebc3c96` | Wed 2026-10-21, 8:36 PM | Thu 2026-10-22, 11:07 AM | 14h 31m | 14h 30m | **1m** |
 | v1.14 | 240 | `219c660` | Wed 2026-10-21, 12:54 PM | Wed 2026-10-21, 3:28 PM | 2h 34m | 1h 53m | 41m |

@@ -115,6 +115,18 @@ shipped when is the question App Review, a bug report, or a "when did this
 change?" all start from, and it can't be recovered from the current state of
 the code.
 
+### v1.17 — submitted 2026-12-05, 7:46 PM (build 262)
+
+> NEW
+> - Live score on your Lock Screen and in the Dynamic Island while you keep score.
+> - Tournament names stand out in your games list.
+>
+> FIXES
+> - iPad: a roomier box score, with full player names.
+> - iPad: Season Averages no longer leaves a game highlighted.
+
+All ten iPhone and ten iPad screenshots and both banners re-uploaded by API.
+
 ### v1.14 — not yet submitted (draft)
 
 **Paste-ready — one line per item, no hard wraps.**
