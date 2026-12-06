@@ -608,8 +608,12 @@ private struct FollowedGameView: View {
                     // The box score gets the larger share: an even split left
                     // its six columns squeezed together and names cut short,
                     // while the Score Log beside it had room to spare.
+                    // A list leaves no margin on the edge it shares with the
+                    // other, so without these the two columns' cards touched.
+                    .contentMargins(.trailing, ColumnGap.half, for: .scrollContent)
                     .frame(width: min(580, width * 0.56))
                     List { logSection(game) }
+                        .contentMargins(.leading, ColumnGap.half, for: .scrollContent)
                 }
             } else {
                 List {

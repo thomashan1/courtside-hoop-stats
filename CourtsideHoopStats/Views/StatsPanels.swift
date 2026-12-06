@@ -427,3 +427,9 @@ struct WidthFillingTable<Content: View>: View {
         } action: { available = $0 }
     }
 }
+
+/// The space between two side-by-side lists on a wide iPad: each list gives
+/// half on the edge it shares with the other.
+enum ColumnGap {
+    static let half: CGFloat = 12
+}
